@@ -28,7 +28,7 @@ Limits: 2D grid, rectangular rooms, no doors, keys or tile art.
 
 ## How it was made
 
-Written with AI assistance and checked by automated tests.
+Made with AI tools: the code is written by AI and checked by automated tests.
 
 ## License
 
@@ -36,4 +36,6 @@ Written with AI assistance and checked by automated tests.
 
 ## More
 
+- Tutorial for the full kit: <https://kelvarionworks.com/assets/docs/dungeon-gen/tutorial/>
+- Documentation: <https://kelvarionworks.com/assets/docs/dungeon-gen/>
 - This sample on itch.io: <https://kelvarion.itch.io/godot-grid-room-generator>
