@@ -37,6 +37,3 @@ Written with AI assistance and checked by automated tests.
 ## More
 
 - This sample on itch.io: <https://kelvarion.itch.io/godot-grid-room-generator>
-- The full 2D Procedural Dungeon & Room Generator Kit (separate paid kit with a binary-space-partitioning
-  generator, spawn markers, a TileMapLayer painter with wall collision, fog of war and seed-only saves, not in
-  this repository): <https://kelvarionworks.com/assets/?utm_source=github#godot-dungeon-gen>
