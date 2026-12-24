@@ -43,3 +43,4 @@ func _draw() -> void:
 		draw_rect(Rect2(origin + Vector2(room.position) * float(TILE), Vector2(room.size) * float(TILE)), Color("5ad1ff"), false, 1.5)
 	var text := "Seed %d    Rooms %d    Floor cells %d    N: next seed    R: same seed" % [seed_value, generator.rooms.size(), generator.floor_count()]
 	draw_string(ThemeDB.fallback_font, Vector2(60.0, 14.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 13, Color("c3cde8"))
+	draw_string(ThemeDB.fallback_font, Vector2(60.0, 700.0), "The full kit adds the BSP dungeon generator, markers, painter, fog of war and tests.", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("8c9bc2"))
