@@ -1,23 +1,35 @@
 extends Node2D
-## The Lite demo: KlvGridRoomGenerator drawn with plain rectangles.
+## The Lite demo: KlvGridRoomGenerator, its floor cells and its list of rooms.
 ## N makes the next seed, R draws the same seed again.
 
-const TILE := 18
+const Art := preload("res://demo/art.gd")
+const Ground := preload("res://demo/ground.gd")
+const TILE := 16
+const ORIGIN := Vector2(128, 58)
 
 var seed_value := 7
 var generator := KlvGridRoomGenerator.new()
+var ground := Ground.new()
 
 
 func _ready() -> void:
+	RenderingServer.set_default_clear_color(Color("#1d1018"))
 	generator.width = 64
 	generator.height = 38
 	generator.room_count = 12
-	generator.generate(seed_value)
+	ground.map = generator
+	ground.tile = TILE
+	ground.position = ORIGIN
+	ground.show_behind_parent = true
+	add_child(ground)
+	rebuild(seed_value)
 
 
 func rebuild(p_seed: int) -> void:
 	seed_value = p_seed
 	generator.generate(seed_value)
+	ground.look_seed = seed_value
+	ground.queue_redraw()
 	queue_redraw()
 
 
@@ -32,15 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	var origin := Vector2(60.0, 20.0)
-	draw_rect(Rect2(origin, Vector2(generator.width, generator.height) * float(TILE)), Color("141a2e"))
-	for y in generator.height:
-		for x in generator.width:
-			if generator.is_floor(Vector2i(x, y)):
-				var shade := Color("3a4468") if (x + y) % 2 == 0 else Color("424d75")
-				draw_rect(Rect2(origin + Vector2(x, y) * float(TILE), Vector2.ONE * float(TILE)), shade)
 	for room in generator.rooms:
-		draw_rect(Rect2(origin + Vector2(room.position) * float(TILE), Vector2(room.size) * float(TILE)), Color("5ad1ff"), false, 1.5)
-	var text := "Seed %d    Rooms %d    Floor cells %d    N: next seed    R: same seed" % [seed_value, generator.rooms.size(), generator.floor_count()]
-	draw_string(ThemeDB.fallback_font, Vector2(60.0, 14.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 13, Color("c3cde8"))
-	draw_string(ThemeDB.fallback_font, Vector2(60.0, 700.0), "The full kit adds the BSP dungeon generator, markers, painter, fog of war and tests.", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("8c9bc2"))
+		draw_rect(Rect2(ORIGIN + Vector2(room.position) * TILE, Vector2(room.size) * TILE), Color("#ffd27a"), false, 2.0)
+	Art.words(self, Vector2(0, 38), "SEED %d    ROOMS %d    FLOOR CELLS %d    N NEXT SEED    R SAME SEED" % [seed_value, generator.rooms.size(), generator.floor_count()], 26, Color("#ffe3bd"), HORIZONTAL_ALIGNMENT_CENTER, 1280.0)
+	Art.words(self, Vector2(0, 702), "The full kit adds the BSP dungeon generator, markers, painter, fog of war and tests.", 22, Color("#e9b98f"), HORIZONTAL_ALIGNMENT_CENTER, 1280.0)

@@ -1,0 +1,13 @@
+PICTURES AND FONT OF THE DEMO
+-----------------------------
+
+tiny_dungeon.png
+    Tiny Dungeon by Kenney (kenney.nl), Creative Commons Zero (CC0)
+
+jersey15.ttf
+    Jersey 15, Copyright 2023 The Soft Type Project Authors,
+    SIL Open Font License 1.1, full text in jersey15-OFL.txt
+
+CC0 asks for no credit: https://creativecommons.org/publicdomain/zero/1.0/
+The font keeps its own license: if you ship it, ship jersey15-OFL.txt with it.
+Your game needs none of these files. They only dress the demo.
