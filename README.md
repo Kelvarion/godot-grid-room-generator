@@ -3,6 +3,9 @@
 Seeded rooms-and-corridors dungeons in pure GDScript. Rooms are dropped where they fit and joined in a row,
 so every dungeon is connected. The same seed gives the same dungeon on every tested Godot version.
 
+If this saved you an hour, a quick star rating or 1-line comment on our itch.io page helps a tiny indie studio show up in search.
+[Rate or comment on itch.io](https://kelvarion.itch.io/godot-grid-room-generator)
+
 Tested on Godot 4.3, 4.7.2 and 4.8 (standard build, Windows). Web, mobile and C# projects have not been tested.
 
 ## Try it
