@@ -3,6 +3,11 @@
 Seeded rooms-and-corridors dungeons in pure GDScript. Rooms are dropped where they fit and joined in a row,
 so every dungeon is connected. The same seed gives the same dungeon on every tested Godot version.
 
+![A generated dungeon in the demo scene](preview.png)
+
+[Free download and full kit on itch.io](https://kelvarion.itch.io/godot-grid-room-generator) | [Tutorial for the full kit](https://kelvarionworks.com/assets/docs/dungeon-gen/tutorial/?utm_source=github)
+The picture is the free demo in this repository.
+
 If this saved you an hour, a quick star rating or 1-line comment on our itch.io page helps a tiny indie studio show up in search.
 [Rate or comment on itch.io](https://kelvarion.itch.io/godot-grid-room-generator)
 
@@ -43,3 +48,5 @@ The demo uses pixel art by Kenney (CC0) and the font Jersey 15 (SIL OFL 1.1), se
 - Tutorial for the full kit: <https://kelvarionworks.com/assets/docs/dungeon-gen/tutorial/>
 - Documentation: <https://kelvarionworks.com/assets/docs/dungeon-gen/>
 - This sample on itch.io: <https://kelvarion.itch.io/godot-grid-room-generator>
+- The full 2D Dungeon & Room Generator Kit (separate paid kit with BSP layouts, a boss room, spawn markers,
+  TileMapLayer walls and fog of war, not in this repository) is sold on the same itch page.
